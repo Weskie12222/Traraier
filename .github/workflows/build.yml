@@ -7,6 +7,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Traraier
     steps:
       - uses: actions/checkout@v4
 
@@ -16,14 +19,16 @@ jobs:
           distribution: temurin
           java-version: 25
 
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.8.2
 
       - name: Build
-        run: ./gradlew build
+        run: gradle build
 
       - name: Upload the mod jar
         uses: actions/upload-artifact@v4
         with:
           name: ironhorse-mod
-          path: build/libs/*.jar
+          path: Traraier/build/libs/*.jar
